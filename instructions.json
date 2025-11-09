@@ -1,0 +1,85 @@
+{"instruction": "Convert an MP4 to MP3", "output": "ffmpeg -i input.mp4 -q:a 0 -map a output.mp3"}
+{"instruction": "Resize a video to 720p", "output": "ffmpeg -i input.mp4 -vf scale=1280:720 output.mp4"}
+{"instruction": "Extract 10 seconds from a video starting at 1:00", "output": "ffmpeg -ss 00:01:00 -i input.mp4 -t 10 output.mp4"}
+{"instruction": "Change video frame rate to 60 fps", "output": "ffmpeg -i input.mp4 -r 60 output.mp4"}
+{"instruction": "Trim a video between 00:30 and 01:00", "output": "ffmpeg -ss 00:00:30 -to 00:01:00 -i input.mp4 -c copy output.mp4"}
+{"instruction": "Mute the audio track of a video", "output": "ffmpeg -i input.mp4 -an output.mp4"}
+{"instruction": "Extract only the audio from a video", "output": "ffmpeg -i input.mp4 -vn -acodec copy output.aac"}
+{"instruction": "Overlay a watermark image at the top-right corner", "output": "ffmpeg -i input.mp4 -i logo.png -filter_complex \"overlay=W-w-10:10\" output.mp4"}
+{"instruction": "Add subtitles (SRT) to a video permanently", "output": "ffmpeg -i input.mp4 -vf subtitles=subtitles.srt output.mp4"}
+{"instruction": "Add burned-in captions with font size 24", "output": "ffmpeg -i input.mp4 -vf drawtext=text='Sample Caption':fontsize=24:x=10:y=H-th-10:fontcolor=white output.mp4"}
+{"instruction": "Stabilize shaky video using vidstab filter", "output": "ffmpeg -i input.mp4 -vf vidstabdetect=shakiness=10:accuracy=15 -f null - && ffmpeg -i input.mp4 -vf vidstabtransform=smoothing=30 output.mp4"}
+{"instruction": "Apply a sepia color effect to video", "output": "ffmpeg -i input.mp4 -vf colorchannelmixer=.393:.769:.189:0:.349:.686:.168:0:.272:.534:.131 output.mp4"}
+{"instruction": "Increase video brightness by 0.2", "output": "ffmpeg -i input.mp4 -vf eq=brightness=0.2 output.mp4"}
+{"instruction": "Increase contrast and saturation", "output": "ffmpeg -i input.mp4 -vf eq=contrast=1.5:saturation=1.3 output.mp4"}
+{"instruction": "Convert video to grayscale", "output": "ffmpeg -i input.mp4 -vf hue=s=0 output.mp4"}
+{"instruction": "Extract one frame at 00:01:30", "output": "ffmpeg -ss 00:01:30 -i input.mp4 -frames:v 1 frame.png"}
+{"instruction": "Create a GIF from 5s clip starting at 00:00:10", "output": "ffmpeg -ss 00:00:10 -t 5 -i input.mp4 -vf \"fps=10,scale=320:-1:flags=lanczos\" output.gif"}
+{"instruction": "Concatenate two MP4 files of same codec", "output": "ffmpeg -f concat -safe 0 -i file_list.txt -c copy output.mp4"}
+{"instruction": "Add background music to a video", "output": "ffmpeg -i input.mp4 -i music.mp3 -filter_complex \"[0:a][1:a]amix=inputs=2:duration=first:dropout_transition=2\" -c:v copy output.mp4"}
+{"instruction": "Replace audio track of a video with a new one", "output": "ffmpeg -i input.mp4 -i newaudio.mp3 -c:v copy -map 0:v:0 -map 1:a:0 output.mp4"}
+{"instruction": "Slow down video playback by 0.5x", "output": "ffmpeg -i input.mp4 -filter:v \"setpts=2.0*PTS\" output.mp4"}
+{"instruction": "Speed up video playback by 2x", "output": "ffmpeg -i input.mp4 -filter:v \"setpts=0.5*PTS\" output.mp4"}
+{"instruction": "Crop video to 640x480 starting at position (100,50)", "output": "ffmpeg -i input.mp4 -vf \"crop=640:480:100:50\" output.mp4"}
+{"instruction": "Rotate video 90 degrees clockwise", "output": "ffmpeg -i input.mp4 -vf \"transpose=1\" output.mp4"}
+{"instruction": "Add fade-in effect to first 3 seconds of video", "output": "ffmpeg -i input.mp4 -vf \"fade=t=in:st=0:d=3\" output.mp4"}
+{"instruction": "Add fade-out effect to last 3 seconds of video", "output": "ffmpeg -i input.mp4 -vf \"fade=t=out:st=27:d=3\" output.mp4"}
+{"instruction": "Normalize audio volume of video", "output": "ffmpeg -i input.mp4 -af loudnorm output.mp4"}
+{"instruction": "Extract subtitles from a video file", "output": "ffmpeg -i input.mkv -map 0:s:0 subs.srt"}
+{"instruction": "Convert MOV to MP4 with H.264 codec", "output": "ffmpeg -i input.mov -c:v libx264 -crf 23 -c:a aac output.mp4"}
+{"instruction": "Compress video for web with reasonable quality", "output": "ffmpeg -i input.mp4 -vcodec libx264 -crf 28 -preset veryfast -acodec aac output.mp4"}
+{"instruction": "Remove video stream but keep audio", "output": "ffmpeg -i input.mp4 -vn -acodec copy output.mp3"}
+{"instruction": "Loop a short video 5 times", "output": "ffmpeg -stream_loop 4 -i input.mp4 -c copy output.mp4"}
+{"instruction": "Convert an MP4 to MP3", "output": "ffmpeg -i input.mp4 -q:a 0 -map a output.mp3"}
+{"instruction": "Resize a video to 720p", "output": "ffmpeg -i input.mp4 -vf scale=1280:720 output.mp4"}
+{"instruction": "Extract 10 seconds from a video starting at 1:00", "output": "ffmpeg -ss 00:01:00 -i input.mp4 -t 10 output.mp4"}
+{"instruction": "Trim all parts where no one is speaking", "output": "ffmpeg -i input.mp4 -af silenceremove=stop_periods=-1:stop_threshold=-50dB:detection=peak output.mp4"}
+{"instruction": "Make it cinematic", "output": "ffmpeg -i input.mp4 -vf \"eq=contrast=1.3:brightness=-0.02:saturation=1.4, crop=in_w:in_h*0.4, vignette\" -c:a copy output.mp4"}
+{"instruction": "Add subtitles from an SRT file", "output": "ffmpeg -i input.mp4 -vf subtitles=subtitle.srt output.mp4"}
+{"instruction": "Convert to vertical video (9:16)", "output": "ffmpeg -i input.mp4 -vf scale=1080:1920,setsar=1:1 output_vertical.mp4"}
+{"instruction": "Stabilize shaky video", "output": "ffmpeg -i input.mp4 -vf vidstabdetect=shakiness=10:accuracy=15 -f null - && ffmpeg -i input.mp4 -vf vidstabtransform=smoothing=30:input=transforms.trf stabilized.mp4"}
+{"instruction": "Make it black and white", "output": "ffmpeg -i input.mp4 -vf hue=s=0 output_bw.mp4"}
+{"instruction": "Extract audio only in WAV format", "output": "ffmpeg -i input.mp4 -vn -acodec pcm_s16le -ar 44100 -ac 2 output.wav"}
+{"instruction": "Add background music to a video", "output": "ffmpeg -i input.mp4 -i music.mp3 -filter_complex \"[0:a][1:a]amix=inputs=2:duration=shortest\" -c:v copy -c:a aac output.mp4"}
+{"instruction": "Slow down the video to half speed", "output": "ffmpeg -i input.mp4 -filter:v \"setpts=2.0*PTS\" -filter:a \"atempo=0.5\" output_slow.mp4"}
+{"instruction": "Speed up video by 2x", "output": "ffmpeg -i input.mp4 -filter:v \"setpts=0.5*PTS\" -filter:a \"atempo=2.0\" output_fast.mp4"}
+{"instruction": "Blur the background but keep faces clear", "output": "ffmpeg -i input.mp4 -vf \"boxblur=20:1\" output_blur.mp4"}
+{"instruction": "Extract every frame as an image", "output": "ffmpeg -i input.mp4 -vf fps=1 frames/frame_%04d.png"}
+{"instruction": "Create a GIF from the first 5 seconds", "output": "ffmpeg -ss 0 -t 5 -i input.mp4 -vf \"fps=10,scale=320:-1:flags=lanczos\" output.gif"}
+{"instruction": "Remove background noise from audio", "output": "ffmpeg -i input.mp4 -af \"highpass=f=200, lowpass=f=3000\" cleaned.mp4"}
+{"instruction": "Make video Instagram reel ready", "output": "ffmpeg -i input.mp4 -vf \"scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2\" reel.mp4"}
+{"instruction": "Extract captions automatically (speech to text)", "output": "[NLP Task → Requires external model integration, not just FFmpeg] Use ffmpeg to extract audio: ffmpeg -i input.mp4 -vn -acodec pcm_s16le audio.wav, then transcribe with ASR model."}
+{"instruction": "Add cinematic black bars", "output": "ffmpeg -i input.mp4 -vf \"scale=1920:800,pad=1920:1080:0:140:black\" cinematic.mp4"}
+{"instruction": "Trim the video to the first 30 seconds only", "output": "ffmpeg -i input.mp4 -t 30 output.mp4"}
+{"instruction": "Cut out all the silent moments", "output": "ffmpeg -i input.mp4 -af silenceremove=stop_periods=-1:stop_threshold=-50dB:detection=peak output.mp4"}
+{"instruction": "Make it look like a movie trailer", "output": "ffmpeg -i input.mp4 -vf \"eq=contrast=1.3:saturation=1.5, crop=in_w:in_h*0.42, vignette\" -af \"volume=1.2\" trailer.mp4"}
+{"instruction": "Give me only the audio", "output": "ffmpeg -i input.mp4 -q:a 0 -map a output.mp3"}
+{"instruction": "Flip the video upside down", "output": "ffmpeg -i input.mp4 -vf vflip flipped.mp4"}
+{"instruction": "Flip it sideways", "output": "ffmpeg -i input.mp4 -vf hflip mirrored.mp4"}
+{"instruction": "Make it black and white like old movies", "output": "ffmpeg -i input.mp4 -vf hue=s=0 old_style.mp4"}
+{"instruction": "Add karaoke style subtitles from this file", "output": "ffmpeg -i input.mp4 -vf subtitles=lyrics.srt karaoke.mp4"}
+{"instruction": "Speed it up so it looks like a time-lapse", "output": "ffmpeg -i input.mp4 -filter:v \"setpts=0.25*PTS\" -filter:a \"atempo=4.0\" timelapse.mp4"}
+{"instruction": "Slow it down to half the speed", "output": "ffmpeg -i input.mp4 -filter:v \"setpts=2.0*PTS\" -filter:a \"atempo=0.5\" slowmo.mp4"}
+{"instruction": "Crop out the black borders", "output": "ffmpeg -i input.mp4 -vf cropdetect -an -f null - && ffmpeg -i input.mp4 -vf crop=w:h:x:y cropped.mp4"}
+{"instruction": "Make this video vertical for Instagram Reels", "output": "ffmpeg -i input.mp4 -vf \"scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2\" reel.mp4"}
+{"instruction": "Make it square for Instagram feed", "output": "ffmpeg -i input.mp4 -vf \"scale=1080:1080:force_original_aspect_ratio=decrease,pad=1080:1080:(ow-iw)/2:(oh-ih)/2\" square.mp4"}
+{"instruction": "Extract just one frame at 10 seconds", "output": "ffmpeg -ss 00:00:10 -i input.mp4 -frames:v 1 frame.png"}
+{"instruction": "Turn this video into a GIF", "output": "ffmpeg -i input.mp4 -vf \"fps=15,scale=480:-1:flags=lanczos\" output.gif"}
+{"instruction": "Blur the background but keep the person clear", "output": "ffmpeg -i input.mp4 -vf \"boxblur=20:1\" blurred.mp4"}
+{"instruction": "Make it sound cleaner, reduce background noise", "output": "ffmpeg -i input.mp4 -af \"highpass=f=200, lowpass=f=3000\" clean_audio.mp4"}
+{"instruction": "Add background music to this clip", "output": "ffmpeg -i input.mp4 -i music.mp3 -filter_complex \"[0:a][1:a]amix=inputs=2:duration=shortest\" -c:v copy -c:a aac mixed.mp4"}
+{"instruction": "Give me only the captions", "output": "[External task → first extract audio: ffmpeg -i input.mp4 -vn -acodec pcm_s16le audio.wav, then pass to a speech-to-text model for captions]"}
+{"instruction": "Add black bars on top and bottom for cinematic look", "output": "ffmpeg -i input.mp4 -vf \"scale=1920:800,pad=1920:1080:0:140:black\" cinematic.mp4"}
+{"instruction": "Stabilize this shaky video", "output": "ffmpeg -i input.mp4 -vf vidstabdetect=shakiness=10:accuracy=15 -f null - && ffmpeg -i input.mp4 -vf vidstabtransform=smoothing=30 stabilized.mp4"}
+{"instruction": "Make it look like a vintage film", "output": "ffmpeg -i input.mp4 -vf \"curves=vintage,noise=alls=20:allf=t+u\" -af \"acompressor=threshold=-21dB:ratio=9:attack=200:release=1000\" vintage.mp4"}
+{"instruction": "Boost the colors so they pop", "output": "ffmpeg -i input.mp4 -vf eq=saturation=1.6 pop_colors.mp4"}
+{"instruction": "Make it vertical TikTok style", "output": "ffmpeg -i input.mp4 -vf scale=1080:1920,tpad=stop_mode=clone:stop_duration=0 vertical.mp4"}
+{"instruction": "Overlay a logo in the corner", "output": "ffmpeg -i input.mp4 -i logo.png -filter_complex \"overlay=10:10\" branded.mp4"}
+{"instruction": "Mute the video but keep visuals", "output": "ffmpeg -i input.mp4 -an muted.mp4"}
+{"instruction": "Loop the video 5 times", "output": "ffmpeg -stream_loop 4 -i input.mp4 -c copy looped.mp4"}
+{"instruction": "Extract frames every 2 seconds", "output": "ffmpeg -i input.mp4 -vf fps=1/2 frames/frame_%04d.png"}
+{"instruction": "Make the video look warmer", "output": "ffmpeg -i input.mp4 -vf colorbalance=rs=.3:gs=.1:bs=-.1 warmer.mp4"}
+{"instruction": "Sharpen the video", "output": "ffmpeg -i input.mp4 -vf unsharp=5:5:1.0:5:5:0.0 sharpened.mp4"}
+{"instruction": "Make it loop forever as a GIF", "output": "ffmpeg -i input.mp4 -vf \"fps=10,scale=320:-1:flags=lanczos\" -loop 0 loop.gif"}
+{"instruction": "Turn the video into slow cinematic B-roll", "output": "ffmpeg -i input.mp4 -filter:v \"setpts=2.5*PTS\" -vf \"eq=contrast=1.3:saturation=1.3\" broll.mp4"}
+{"instruction": "Convert the video to grayscale and add grain", "output": "ffmpeg -i input.mp4 -vf \"hue=s=0,noise=alls=10:allf=t+u\" grainy.mp4"}
